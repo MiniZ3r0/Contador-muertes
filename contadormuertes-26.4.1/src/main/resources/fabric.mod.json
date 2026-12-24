@@ -4,6 +4,7 @@
   "version": "${version}",
   "name": "Contador de Muertes",
   "description": "Contador de muertes, vida en la lista TAB y coordenadas.",
+  "icon": "icon.png",
   "environment": "*",
   "entrypoints": {
     "main": ["es.contador.ContadorMod"],

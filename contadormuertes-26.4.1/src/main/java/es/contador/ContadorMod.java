@@ -11,13 +11,19 @@ import java.util.UUID;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -38,6 +44,35 @@ public class ContadorMod implements ModInitializer {
 		PayloadTypeRegistry.clientboundPlay().register(DatosPayload.TYPE, DatosPayload.CODEC);
 
 		ServerLifecycleEvents.SERVER_STARTED.register(this::cargar);
+
+		// /contadormuertes reiniciar [jugador]  (solo administradores)
+		CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) -> dispatcher.register(
+				Commands.literal("contadormuertes")
+						.requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
+						.then(Commands.literal("reiniciar")
+								.executes(ctx -> {
+									muertes.clear();
+									guardar();
+									ctx.getSource().sendSuccess(() -> Component.literal(
+											"Contadores de muertes reiniciados"), true);
+									return 1;
+								})
+								.then(Commands.argument("jugador", StringArgument.word())
+										.executes(ctx -> {
+											String nombre = StringArgument.getString(ctx, "jugador");
+											ServerPlayer jugador = ctx.getSource().getServer()
+													.getPlayerList().getPlayerByName(nombre);
+											if (jugador == null) {
+												ctx.getSource().sendFailure(Component.literal(
+														nombre + " no está conectado"));
+												return 0;
+											}
+											muertes.remove(jugador.getUUID());
+											guardar();
+											ctx.getSource().sendSuccess(() -> Component.literal(
+													"Contador de " + nombre + " reiniciado"), true);
+											return 1;
+										})))));
 
 		ServerLivingEntityEvents.AFTER_DEATH.register((entidad, causa) -> {
 			if (entidad instanceof ServerPlayer jugador && !loMatoUnJugador(jugador, causa)) {
