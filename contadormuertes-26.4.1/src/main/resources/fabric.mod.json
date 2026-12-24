@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "contadormuertes",
+  "version": "${version}",
+  "name": "Contador de Muertes",
+  "description": "Contador de muertes, vida en la lista TAB y coordenadas.",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["es.contador.ContadorMod"],
+    "client": ["es.contador.client.ContadorClient"]
+  },
+  "mixins": [
+    { "config": "contadormuertes.client.mixins.json", "environment": "client" }
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4.1",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

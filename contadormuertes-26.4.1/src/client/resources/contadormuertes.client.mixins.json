@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "es.contador.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["PlayerTabOverlayMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

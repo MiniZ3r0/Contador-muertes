@@ -1,0 +1,19 @@
+CONTADOR DE MUERTES - Fabric 26.4.1
+
+Compilar (necesitas JDK 25 e internet)
+  Windows:       abre una terminal en esta carpeta y ejecuta  gradlew.bat build
+  Linux / macOS: chmod +x gradlew && ./gradlew build
+El mod queda en build/libs/contadormuertes-1.0.0.jar (no el que acaba en -sources).
+
+Instalar
+  1. Instala Fabric Loader 0.20.1 o superior para 26.4.1.
+  2. Copia a la carpeta mods: este .jar y Fabric API para 26.4.1.
+  En multijugador tienen que tenerlo el servidor y cada jugador.
+
+Qué hace
+  - Arriba a la izquierda: cara, nombre y muertes de los jugadores conectados.
+  - Debajo: tus coordenadas.
+  - TAB: vida de cada jugador en corazones (dorado = absorción).
+  - No cuenta si te mata otro jugador, tampoco si te tira al vacío o a la lava.
+  - El total se guarda en contadormuertes.json dentro de la carpeta del mundo
+    y empieza en 0 al instalar el mod.
