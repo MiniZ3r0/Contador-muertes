@@ -10,7 +10,8 @@ jobs:
           distribution: temurin
           java-version: '25'
       - run: chmod +x gradlew && ./gradlew build
+        working-directory: contadormuertes-26.4.1
       - uses: actions/upload-artifact@v4
         with:
           name: contadormuertes-jar
-          path: build/libs/*.jar
+          path: contadormuertes-26.4.1/build/libs/*.jar
